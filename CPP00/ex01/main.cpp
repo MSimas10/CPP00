@@ -1,42 +1,40 @@
 #include "Contact.hpp"
+#include "PhoneBook.hpp"
 //#include "PhoneBook.hpp"
-
-#include <iostream>
-#include <string>
 
 int main()
 {
-    std::string input;
+    PhoneBook book;
+    std::string command;
 
     while (true)
     {
 
-        std::cout << "zadej prikaz (ADD, SEARCH, EXIT): ";
+        std::cout << "Enter a command (ADD, SEARCH, EXIT): ";
 
         // Načtení řádku a kontrola EOF (Ctrl+D)
-        if (!std::getline(std::cin, input))
+        if (!std::getline(std::cin, command))
         {
             std::cout << "Konec (EOF)" << std::endl;
             break;
         }
 
         //logika vetvi
-        if (input == "ADD")
+        if (command == "ADD")
         {
-            //myBook.add_contact();
+            book.add_contact();
         }
-        else if (input == "SEARCH")
+        else if (command == "SEARCH")
         {
-            //myBook.add_contact();
-            
+            book.search_contact();
         }
-        else if (input == "EXIT")
+        else if (command == "EXIT")
         {
             break;
         }
-        else if (!input.empty())
+        else if (!command.empty())
         {
-            std::cout << "neznamy prikaz!" << std::endl;
+            std::cout << "Unknown command!" << std::endl;
         }
     }
     return(0);
